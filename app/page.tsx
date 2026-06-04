@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { HeroScroll } from "@/components/main/hero";
+import { Navbar } from "@/components/main/navbar";
 
 /* ─────────── Animated Bubble Background ─────────── */
 function Bubbles() {
@@ -191,69 +193,10 @@ const serviceData = [
 
 /* ─────────── Main Page Component ─────────── */
 export default function Home() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <>
       {/* ━━━━━━━━━━ NAVBAR ━━━━━━━━━━ */}
-      <nav
-        id="navbar"
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        style={{
-          background: scrollY > 50 ? "rgba(3, 8, 22, 0.85)" : "transparent",
-          backdropFilter: scrollY > 50 ? "blur(20px)" : "none",
-          borderBottom: scrollY > 50 ? "1px solid rgba(255,255,255,0.06)" : "none",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            {/* Logo */}
-            <div className="relative w-10 h-10">
-              <svg viewBox="0 0 40 40" fill="none" className="w-full h-full">
-                <circle cx="20" cy="20" r="18" fill="url(#logoGrad)" fillOpacity="0.15" />
-                <path
-                  d="M12 24C14 18 17 20 20 14C23 20 26 18 28 24"
-                  stroke="url(#logoStroke)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="20" cy="16" r="3" fill="#22d3ee" fillOpacity="0.6" />
-                <defs>
-                  <linearGradient id="logoGrad" x1="2" y1="2" x2="38" y2="38">
-                    <stop stopColor="#22d3ee" />
-                    <stop offset="1" stopColor="#a78bfa" />
-                  </linearGradient>
-                  <linearGradient id="logoStroke" x1="12" y1="14" x2="28" y2="24">
-                    <stop stopColor="#22d3ee" />
-                    <stop offset="1" stopColor="#4f8fff" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-            <span className="text-lg font-bold tracking-tight">
-              <span className="gradient-text">마음바다</span>
-              <span className="text-zinc-300">탐험대</span>
-            </span>
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-            <a href="#services" className="hover:text-white transition-colors">서비스</a>
-            <a href="#stats" className="hover:text-white transition-colors">성과</a>
-            <a href="#cta" className="hover:text-white transition-colors">시작하기</a>
-          </div>
-          <a
-            href="#cta"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-white/10 text-white/80 hover:bg-white/5 hover:text-white transition-all"
-          >
-            무료 체험
-          </a>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* ━━━━━━━━━━ HERO SECTION ━━━━━━━━━━ */}
       <section
@@ -292,7 +235,7 @@ export default function Home() {
           </div>
 
           {/* Heading */}
-          <h1 className="animate-fade-up delay-100 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight mb-6" style={{ animationFillMode: "backwards" }}>
+          <h1 className="font-indie animate-fade-up delay-100 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight mb-6" style={{ animationFillMode: "backwards" }}>
             <span className="block text-white">마음의 바다를</span>
             <span className="block gradient-text mt-2">탐험하세요</span>
           </h1>
@@ -349,6 +292,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ━━━━━━━━━━ HERO SCROLL SHOWCASE ━━━━━━━━━━ */}
+      <HeroScroll />
 
       {/* ━━━━━━━━━━ SERVICES SECTION ━━━━━━━━━━ */}
       <section id="services" className="relative py-32 px-6">
